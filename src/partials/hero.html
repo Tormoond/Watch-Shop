@@ -1,7 +1,7 @@
 <section class="section hero-section id-hero">
   <div class="container">
     <div class="hero-title-photo-wrapper">
-      <div class="hero-text-wrapper">
+      <div class="hero-text-wrapper" data-reveal>
         <h1 class="hero-title">
           Welcome to our <span class="hero-title-accent">collection</span> of
           premium watches
@@ -12,7 +12,7 @@
           have a watch to suit every taste and occasion.
         </p>
       </div>
-      <div class="hero-images-wrapper">
+      <div class="hero-images-wrapper" data-reveal style="--reveal-delay: 120ms">
         <ul class="hero-photos-list">
           <li></li>
           <li class="hero-photo-wrapper">
@@ -106,10 +106,12 @@
             </picture>
           </li>
         </ul>
-        <button class="hero-scroll js-hero-scroll">Scroll down</button>
+        <button type="button" class="hero-scroll js-hero-scroll">
+          Scroll down
+        </button>
       </div>
     </div>
-    <div class="hero-img-wrapper">
+    <div class="hero-img-wrapper" data-reveal style="--reveal-delay: 200ms">
       <picture>
         <source
           media="(min-width: 1280px)"

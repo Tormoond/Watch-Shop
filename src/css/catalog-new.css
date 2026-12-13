@@ -11,10 +11,21 @@
 }
 
 .catalog-list-item {
+  position: relative;
+  width: 100%;
   border-radius: 30px;
   background-color: var(--cards-color);
-  border: 1px solid rgba(12, 12, 12, 0.05);
+  border: 1px solid var(--border);
   padding: 24px 28px;
+  overflow: hidden;
+  transition: transform 350ms var(--ease-out), box-shadow 350ms var(--ease),
+    border-color 350ms var(--ease), background-color 350ms var(--ease);
+}
+
+.catalog-list-item:hover {
+  transform: translateY(-6px);
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
 }
 
 .catalog-list-img {
@@ -32,6 +43,12 @@
 
 .catalog-img {
   width: 208px;
+  object-fit: contain;
+  transition: transform 600ms var(--ease-out);
+}
+
+.catalog-list-item:hover .catalog-img {
+  transform: scale(1.06) rotate(-2deg);
 }
 
 .catalog-info-wrapper {
@@ -46,25 +63,32 @@
   color: var(--main);
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .catalog-list-price {
-  font-weight: 400;
+  font-weight: 600;
   font-size: 14px;
   line-height: 1.28571;
-  letter-spacing: -0.02em;
-  color: rgba(12, 12, 12, 0.5);
-  display: block;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: inline-block;
 }
 
 .catalog-list li:nth-child(n + 5) {
   display: none;
 }
 
+.catalog-list.is-expanded li:nth-child(n + 5) {
+  display: block;
+}
+
 .catalog-button {
-  width: 160px;
-  height: 48px;
+  min-width: 170px;
+  height: 52px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -77,13 +101,19 @@
   background-color: var(--accent);
   color: var(--background);
   margin: 0 auto;
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-accent);
+  transition: background-color 250ms var(--ease), transform 250ms var(--ease);
 }
 
 .catalog-button:hover,
-.catalog-button:focus {
+.catalog-button:focus-visible {
   background-color: var(--hover-color);
+  transform: translateY(-2px);
   cursor: pointer;
+}
+
+.catalog-list.is-expanded + .catalog-button {
+  display: none;
 }
 
 @media screen and (min-width: 768px) {
@@ -123,7 +153,7 @@
 
   .catalog-list-name {
     font-size: 20px;
-    line-height: 1;
+    line-height: 1.2;
     white-space: nowrap;
   }
 }

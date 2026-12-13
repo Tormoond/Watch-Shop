@@ -1,17 +1,20 @@
 @font-face {
   font-family: 'Gilroy';
   font-weight: 400;
+  font-display: swap;
   src: url('../../fonts/ttf/Gilroy-Regular.ttf') format('truetype');
 }
 
 @font-face {
   font-family: 'Gilroy';
   font-weight: 500;
+  font-display: swap;
   src: url('../../fonts/ttf/Gilroy-Medium.ttf') format('truetype');
 }
 
 @font-face {
   font-family: 'Gilroy';
   font-weight: 600;
+  font-display: swap;
   src: url('../../fonts/ttf/Gilroy-Semibold.ttf') format('truetype');
 }

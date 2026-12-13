@@ -9,8 +9,10 @@ export const onScrollUp = () => {
 export const onScrollToElement = elementId => {
   const element = document.getElementById(elementId);
   if (element) {
+    const header = document.querySelector('.header-box');
+    const headerHeight = header ? header.offsetHeight : 60;
     const offsetTop = element.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: offsetTop - 60, behavior: 'smooth' });
+    window.scrollTo({ top: offsetTop - headerHeight + 1, behavior: 'smooth' });
   }
 };
 

@@ -2,7 +2,7 @@
   <div class="header-box">
     <div class="header-container container" id="id-header">
       <nav class="nav">
-        <a href="" class="logo">watchcharm</a>
+        <a href="./" class="logo">watchcharm</a>
         <ul class="nav-list">
           <li class="nav-item current nav-animation1">
             <a href="#id-home" class="item">Home</a>
@@ -67,7 +67,12 @@
           </a>
         </li>
       </ul>
-      <button type="button" class="menu-open-btn js-open-btn">
+      <button
+        type="button"
+        class="menu-open-btn js-open-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
         <svg width="34" height="34" class="icon-burger">
           <use href="./img/icons.svg#icon-burger"></use>
         </svg>
@@ -76,7 +81,11 @@
   </div>
   <!--menu-->
   <div class="header-menu js-mobile-menu">
-    <button type="button" class="header-menu-close-btn js-close-btn">
+    <button
+      type="button"
+      class="header-menu-close-btn js-close-btn"
+      aria-label="Close menu"
+    >
       <svg width="34" height="34" class="icon-close">
         <use href="./img/icons.svg#icon-x"></use>
       </svg>

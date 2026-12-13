@@ -5,6 +5,10 @@
 }
 
 .about-info-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
   width: 100%;
   padding-top: 40px;
   padding-left: 20px;
@@ -27,27 +31,43 @@
 
 .about-info-item {
   font-weight: 500;
-  font-size: 14px;
-  line-height: 1.28571;
-  letter-spacing: -0.02em;
-  color: rgba(12, 12, 12, 0.7);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
 }
 
 .about-view-wrapper {
-  width: 160px;
-  height: 48px;
-  display: flex;
+  min-width: 170px;
+  height: 52px;
+  padding: 0 26px;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   background-color: var(--accent);
   border-radius: 16px;
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-accent);
+  transition: background-color 250ms var(--ease), transform 250ms var(--ease),
+    box-shadow 250ms var(--ease);
 }
 
 .about-view-wrapper:hover,
-.about-view-wrapper:focus {
+.about-view-wrapper:focus-visible {
   background-color: var(--hover-color);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(51, 80, 233, 0.36);
   cursor: pointer;
+}
+
+.about-view::after {
+  content: '\2192';
+  margin-left: 10px;
+  display: inline-block;
+  transition: transform 250ms var(--ease);
+}
+
+.about-view-wrapper:hover .about-view::after {
+  transform: translateX(4px);
 }
 
 .about-view {
@@ -62,6 +82,15 @@
   width: 100%;
   border-radius: 30px;
   overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.about-image {
+  transition: transform 1200ms var(--ease-out);
+}
+
+.about-image-wrapper:hover .about-image {
+  transform: scale(1.04);
 }
 
 @media screen and (min-width: 768px) {
@@ -87,8 +116,8 @@
   }
 
   .about-info-item {
-    font-size: 16px;
-    line-height: 1.25;
+    font-size: 17px;
+    line-height: 1.5;
   }
 
   .about-image-wrapper {
@@ -118,12 +147,5 @@
 
   .about-info-wrapper {
     width: 580px;
-  }
-  /* animations */
-  .about-info-wrapper {
-    animation: 10s fadeInBottomLeft;
-  }
-  .about-image-wrapper {
-    animation: 10s fadeInBottomRight;
   }
 }

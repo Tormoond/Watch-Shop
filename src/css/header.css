@@ -1,12 +1,19 @@
 .header-box {
-  border-bottom: 1px solid rgba(12, 12, 12, 0.1);
-  position: relative;
-  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+  background-color: rgba(251, 251, 251, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  transition: box-shadow 300ms var(--ease), background-color 300ms var(--ease);
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 999;
+}
+
+.header-box.is-scrolled {
+  background-color: rgba(251, 251, 251, 0.92);
+  box-shadow: 0 6px 24px rgba(12, 12, 12, 0.06);
 }
 
 .header-container {
@@ -37,7 +44,12 @@
 
 .nav-item .item {
   padding: 6px 0;
-  transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  color: rgba(12, 12, 12, 0.72);
+  transition: color 250ms var(--ease);
+}
+
+.nav-item.current .item {
+  color: var(--main);
 }
 
 .nav-item .item:hover,
@@ -52,8 +64,8 @@
 .current::after {
   content: '';
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   background-color: var(--accent);
   border-radius: 50%;
   display: block;
@@ -74,8 +86,9 @@
 }
 .menu-open-btn {
   display: flex;
-  background-color: var(--background);
+  background-color: transparent;
   border: none;
+  border-radius: 10px;
   padding: 0;
   align-items: center;
   justify-content: center;
@@ -88,10 +101,15 @@
 }
 
 .logo {
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 19.41px;
-  letter-spacing: -0.02em;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  transition: color 250ms var(--ease);
+}
+
+.logo:hover {
+  color: var(--accent);
 }
 
 .social-link .link {
@@ -112,14 +130,20 @@
   height: 36px;
   padding: 8px;
   width: 36px;
-  border: 1px solid rgba(12, 12, 12, 0.1);
-  transition: fill 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border);
+  transition: fill 250ms var(--ease), border-color 250ms var(--ease),
+    background-color 250ms var(--ease);
+}
+
+.social-link .link:hover .icon,
+.social-link .link:focus-visible .icon {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
 }
 
 @media screen and (min-width: 768px) {
   .logo {
-    font-size: 20px;
-    line-height: 24.26px;
+    font-size: 21px;
   }
 
   .icon-burger {
@@ -153,42 +177,11 @@
   .header-menu {
     display: none;
   }
-  /* Animations */
-  .logo {
-    animation: 4s rotateInDownLeft;
-  }
-  .nav-animation1 {
-    animation: 1s backInDown;
-  }
-  .nav-animation2 {
-    animation: 2s backInDown;
-  }
-  .nav-animation3 {
-    animation: 3s backInDown;
-  }
-  .nav-animation4 {
-    animation: 4s backInDown;
-  }
-  .nav-animation5 {
-    animation: 5s backInDown;
-  }
-  .nav-animation6 {
-    animation: 6s backInDown;
-  }
-  .links-animation1 {
-    animation: 3s fadeInRightBig;
-  }
-  .links-animation2 {
-    animation: 4s fadeInRightBig;
-  }
-  .links-animation3 {
-    animation: 5s fadeInRightBig;
-  }
 }
 
 /*Menu*/
 .header-menu {
-  width: 200px;
+  width: min(300px, 82vw);
   height: 100%;
   position: fixed;
   top: 0;
@@ -205,11 +198,17 @@
   background-size: cover;
   padding: 20px 20px 40px 20px;
   transform: translateX(100vw);
-  transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  visibility: hidden;
+  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease),
+    visibility 0s linear 500ms;
 }
 
 .header-menu.is-open {
   transform: translateX(0);
+  visibility: visible;
+  box-shadow: 0 0 0 100vmax rgba(12, 12, 12, 0.45);
+  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease),
+    visibility 0s;
 }
 
 .header-menu-close-btn {
@@ -237,7 +236,10 @@
 .menu-nav-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   margin: auto 0;
   color: var(--background);
   text-align: center;
@@ -280,13 +282,25 @@
   fill: var(--background);
 }
 
-.menu-nav-item.current {
-  padding-bottom: 2px;
+.menu-nav-item .item {
+  display: inline-block;
+  padding: 6px 12px;
+  opacity: 0.85;
+  transition: opacity 250ms var(--ease);
+}
+
+.menu-nav-item .item:hover,
+.menu-nav-item .item:focus-visible {
+  opacity: 1;
+}
+
+.menu-nav-item.current::after {
+  bottom: -6px;
 }
 
 @media screen and (min-width: 768px) {
   .header-menu {
-    width: 300px;
+    width: 360px;
     padding: 26px 32px 50px 32px;
   }
 
